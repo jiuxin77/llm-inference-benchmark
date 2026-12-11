@@ -1,0 +1,4 @@
+FROM vllm/vllm-openai:v0.10.2
+RUN python3 -m pip install --no-cache-dir transformers==4.57.6 && python3 -c "import transformers; assert transformers.__version__ == '4.57.6'"
+WORKDIR /benchmark
+ENTRYPOINT ["python3", "cloud_benchmark.py"]
